@@ -1,0 +1,786 @@
+# TOP 10 LANGCHAIN + LANGGRAPH WORKFLOWS
+## AI ENGINEERING — PRODUCTION LEVEL
+### Hinglish Notes | Copy-Ready
+
+---
+
+# WORKFLOW 1: PRODUCTION RAG PIPELINE
+
+## Use Case
+Company ke PDFs, documentation, policies aur knowledge base se accurate answers generate karna.
+
+## Architecture
+
+PDF / Docs
+   ↓
+Document Loader
+   ↓
+Text Cleaning
+   ↓
+Text Splitter
+   ↓
+Embedding Model
+   ↓
+Vector Database
+   ↓
+Retriever
+   ↓
+LLM
+   ↓
+Answer + Citations
+
+## LangChain Components
+
+- Document Loaders
+- Document
+- Text Splitters
+- Embeddings
+- Vector Stores
+- Retriever
+- Chat Model
+- Prompt Template
+- Structured Output
+
+## LangGraph Workflow
+
+START
+  ↓
+Load Documents
+  ↓
+Clean Documents
+  ↓
+Split Documents
+  ↓
+Generate Embeddings
+  ↓
+Store in Vector DB
+  ↓
+Validate Index
+  ↓
+END
+
+## Hinglish Explanation
+
+Is workflow mein hum documents ko ingestion pipeline ke through process karte hain.
+
+Sabse pehle documents load honge, phir unhe chunks mein divide kiya jayega. Har chunk ka embedding generate karke vector database mein store karenge.
+
+Jab user query karega, system relevant chunks retrieve karega aur LLM un chunks ke basis par answer generate karega.
+
+## Production Engineering
+
+- Duplicate documents ko detect karo.
+- Document ID aur version metadata maintain karo.
+- Incremental indexing implement karo.
+- Failed documents ko retry ya dead-letter queue mein bhejo.
+- Embedding model change hone par re-indexing strategy rakho.
+- User permissions ko retrieval level par enforce karo.
+
+---
+
+# WORKFLOW 2: ADVANCED RAG WITH QUERY REWRITING AND RERANKING
+
+## Use Case
+Jab user query unclear ho, conversational ho ya knowledge base bahut large ho.
+
+## Architecture
+
+User Query
+   ↓
+Query Understanding
+   ↓
+Query Rewrite
+   ↓
+Hybrid Retrieval
+   ↓
+Top 20 Documents
+   ↓
+Reranking
+   ↓
+Top 5 Relevant Documents
+   ↓
+Context Compression
+   ↓
+LLM Answer
+   ↓
+Citation Validation
+
+## LangGraph Nodes
+
+1. Analyze Query
+2. Rewrite Query
+3. Retrieve Documents
+4. Rerank Documents
+5. Compress Context
+6. Generate Answer
+7. Validate Answer
+
+## Conditional Routing
+
+Agar documents relevant hain:
+
+Retrieve → Rerank → Generate
+
+Agar documents relevant nahi hain:
+
+Retrieve → Rewrite Query → Retrieve Again
+
+Agar second retrieval bhi fail ho:
+
+Return "I don't have sufficient information."
+
+## Hinglish Explanation
+
+Simple vector search har query ke liye sufficient nahi hoti.
+
+User bol sakta hai:
+
+"Last month wale deployment issue ka solution kya tha?"
+
+Query rewriting system isko improve karke search-friendly query bana sakta hai.
+
+Reranker retrieved documents ko actual query ke according dobara rank karta hai.
+
+Context compression irrelevant information remove karta hai, jisse LLM ko useful context milta hai.
+
+## Production Engineering
+
+- Maximum retrieval attempts set karo.
+- Retrieval score threshold evaluate karo.
+- Reranking latency monitor karo.
+- Original query preserve karo.
+- Citation ke saath source document ID return karo.
+- Retrieval failure par hallucinated answer generate mat karo.
+
+---
+
+# WORKFLOW 3: TOOL-CALLING AI AGENT
+
+## Use Case
+AI agent jo external APIs aur business tools use kar sake.
+
+Example:
+- Weather API
+- CRM API
+- Order status API
+- Calculator
+- Search tool
+
+## Architecture
+
+User
+ ↓
+Agent
+ ↓
+LLM Decision
+ ↓
+Tool Selection
+ ↓
+Tool Execution
+ ↓
+Tool Result
+ ↓
+LLM Final Response
+
+## LangChain Components
+
+- Chat Model
+- Custom Tools
+- Tool Schemas
+- create_agent
+- Tool Messages
+- Structured Output
+
+## LangGraph Workflow
+
+START
+  ↓
+Agent Node
+  ↓
+Conditional Routing
+  ↓
+Tools Node
+  ↓
+Agent Node
+  ↓
+Final Answer
+  ↓
+END
+
+## Hinglish Explanation
+
+Agent user ki request samajhkar decide karta hai ki tool use karna hai ya direct answer dena hai.
+
+Example:
+
+User: Mera order status check karo.
+
+Agent:
+1. Order ID identify karega.
+2. Order status tool call karega.
+3. API result receive karega.
+4. User ko status batayega.
+
+## Production Engineering
+
+- Tool arguments validate karo.
+- Tool execution timeout rakho.
+- Maximum agent iterations define karo.
+- Tool permissions enforce karo.
+- External API failures handle karo.
+- Tool result ko untrusted data treat karo.
+- Destructive actions ke liye approval require karo.
+
+---
+
+# WORKFLOW 4: HUMAN-IN-THE-LOOP AI AGENT
+
+## Use Case
+AI agent sensitive action perform karne se pehle human approval le.
+
+Examples:
+- Email send karna
+- Refund initiate karna
+- Payment approve karna
+- Database update karna
+- Customer account modify karna
+
+## Architecture
+
+User Request
+   ↓
+Agent
+   ↓
+Action Decision
+   ↓
+Approval Required?
+   ↓
+YES → Human Review
+          ↓
+       Approved?
+          ↓
+       Execute Tool
+
+NO → Safe Action
+      ↓
+   Execute Tool
+
+## LangGraph Components
+
+- StateGraph
+- State
+- Conditional Edges
+- interrupt()
+- Checkpointer
+- Command
+- Resume Execution
+
+## Hinglish Explanation
+
+Agent action decide karega, lekin actual action execute karne se pehle workflow pause ho jayega.
+
+Human approval ke baad workflow resume hoga aur approved action execute karega.
+
+LangGraph ka interrupt mechanism workflow ko pause aur resume karne ke liye useful hai.
+
+## Production Engineering
+
+- Approval ke saath exact action payload show karo.
+- Approval ko user aur action se bind karo.
+- Approval expire hone ka mechanism rakho.
+- Repeated execution prevent karo.
+- Checkpointer use karo.
+- Human approval bypass nahi hona chahiye.
+
+Important:
+
+Approval sirf prompt-based instruction nahi honi chahiye. Tool execution layer par approval enforce karo.
+
+---
+
+# WORKFLOW 5: SQL AI AGENT WITH SAFE DATABASE ACCESS
+
+## Use Case
+Natural language questions ko SQL queries mein convert karke database se answers generate karna.
+
+Example:
+
+"Last 30 days mein top 10 products by revenue batao."
+
+## Architecture
+
+User Query
+   ↓
+Intent Analysis
+   ↓
+Database Schema Retrieval
+   ↓
+SQL Generation
+   ↓
+SQL Validation
+   ↓
+Human Approval (if required)
+   ↓
+SQL Execution
+   ↓
+Result Analysis
+   ↓
+Natural Language Answer
+
+## LangChain Components
+
+- SQL Database
+- SQL Toolkit
+- Tools
+- Chat Model
+- Structured Output
+- Agent
+
+## LangGraph Nodes
+
+1. Understand Question
+2. Fetch Schema
+3. Generate SQL
+4. Validate SQL
+5. Execute Query
+6. Analyze Result
+7. Format Answer
+
+## Hinglish Explanation
+
+User natural language mein question poochta hai.
+
+LLM database schema dekhkar SQL generate karta hai.
+
+Generated SQL ko validate karna mandatory hai.
+
+Uske baad database query execute hogi aur result ko understandable language mein convert kiya jayega.
+
+## Production Engineering
+
+- Read-only database credentials use karo.
+- SQL query timeout rakho.
+- Row limit enforce karo.
+- Dangerous SQL statements block karo.
+- Tenant-level filters enforce karo.
+- PII access restrict karo.
+- SQL execution ko audit log mein record karo.
+
+Never trust an LLM-generated SQL query without validation.
+
+---
+
+# WORKFLOW 6: CUSTOMER SUPPORT AI AGENT
+
+## Use Case
+Customer support automation with classification, RAG, ticket creation aur human escalation.
+
+## Architecture
+
+Incoming Customer Message
+   ↓
+Intent Classification
+   ↓
+Urgency Detection
+   ↓
+Customer Context Lookup
+   ↓
+Route by Intent
+
+Possible Routes:
+
+FAQ → RAG Search → Draft Answer
+
+Bug → Bug Tracking Tool → Draft Response
+
+Billing → Human Review
+
+Complex Issue → Specialist / Human
+
+   ↓
+Response Validation
+   ↓
+Send Response
+   ↓
+END
+
+## LangGraph Nodes
+
+- Classify Intent
+- Detect Urgency
+- Search Knowledge Base
+- Create Ticket
+- Draft Response
+- Human Review
+- Send Response
+
+## Hinglish Explanation
+
+Customer message ko pehle classify kiya jayega.
+
+Agar simple FAQ hai toh RAG answer generate karega.
+
+Agar bug hai toh ticket create hoga.
+
+Agar billing ya sensitive issue hai toh human review trigger hoga.
+
+## Production Engineering
+
+- Customer identity verify karo.
+- SLA-based routing implement karo.
+- Ticket creation idempotent rakho.
+- Response sending ko approval ke baad execute karo.
+- Customer history access control ke saath retrieve karo.
+- Conversation thread state persist karo.
+
+---
+
+# WORKFLOW 7: MULTI-SOURCE KNOWLEDGE ROUTER
+
+## Use Case
+Ek AI application jo multiple data sources se answers generate kare.
+
+Example:
+- Internal documents
+- SQL database
+- API documentation
+- CRM
+- Web search
+
+## Architecture
+
+User Query
+   ↓
+Query Classifier
+   ↓
+Router
+   ↓
+ ┌───────────┬──────────┬──────────┐
+ │ Vector DB │ SQL DB   │ API      │
+ └───────────┴──────────┴──────────┘
+   ↓
+Source Results
+   ↓
+Result Normalization
+   ↓
+Answer Synthesis
+   ↓
+Final Response
+
+## LangGraph Concepts
+
+- Conditional Routing
+- Parallel Nodes
+- StateGraph
+- Subgraphs
+- Reducers
+- Structured Output
+
+## Hinglish Explanation
+
+Router query ko analyze karke decide karta hai ki kaunsa data source use karna chahiye.
+
+Example:
+
+"Company policy kya hai?" → Vector DB
+
+"Last quarter revenue kitna tha?" → SQL DB
+
+"Current order status kya hai?" → Order API
+
+Agar query multiple sources require karti hai, toh multiple retrieval nodes parallel execute ho sakte hain.
+
+## Production Engineering
+
+- Source-specific timeout rakho.
+- Partial failure handle karo.
+- Source attribution maintain karo.
+- Conflicting results detect karo.
+- Parallel calls par concurrency limits rakho.
+
+---
+
+# WORKFLOW 8: RESEARCH AGENT WITH PLANNING AND SUBAGENTS
+
+## Use Case
+Complex research tasks ko multiple steps mein divide karke complete karna.
+
+Example:
+
+"Competitor analysis karo aur final report banao."
+
+## Architecture
+
+User Research Request
+   ↓
+Planner
+   ↓
+Task Decomposition
+   ↓
+Research Tasks
+   ↓
+ ┌──────────┬──────────┬──────────┐
+ │ Research │ Research │ Research │
+ │ Agent 1  │ Agent 2  │ Agent 3  │
+ └──────────┴──────────┴──────────┘
+   ↓
+Result Collection
+   ↓
+Fact Verification
+   ↓
+Report Generation
+   ↓
+Final Report
+
+## LangGraph Concepts
+
+- Planning
+- Subgraphs
+- Send / Map-Reduce patterns
+- Parallel Execution
+- State Management
+- Checkpointing
+
+## Hinglish Explanation
+
+Complex task ko planner smaller tasks mein divide karta hai.
+
+Different agents independent tasks execute karte hain.
+
+Main workflow results collect karta hai, duplicate information remove karta hai aur final report generate karta hai.
+
+## Production Engineering
+
+- Maximum subagent count set karo.
+- Research budget define karo.
+- Sources cite karo.
+- Unsupported claims detect karo.
+- Parallel execution limit rakho.
+- Final report ko quality check se pass karao.
+
+---
+
+# WORKFLOW 9: EVALUATION AND SELF-IMPROVING RAG PIPELINE
+
+## Use Case
+RAG system ki quality continuously measure aur improve karna.
+
+## Architecture
+
+Test Dataset
+   ↓
+RAG Application
+   ↓
+Generated Answers
+   ↓
+Evaluation
+   ↓
+Metrics
+   ↓
+Failure Analysis
+   ↓
+Prompt / Retrieval Improvement
+   ↓
+Regression Testing
+
+## Evaluation Metrics
+
+- Answer Correctness
+- Faithfulness
+- Context Relevance
+- Retrieval Recall
+- Citation Accuracy
+- Latency
+- Cost
+
+## LangChain / LangSmith Concepts
+
+- Tracing
+- Datasets
+- Evaluators
+- Offline Evaluation
+- Online Evaluation
+- Regression Testing
+
+## Hinglish Explanation
+
+Har prompt ya model change ke baad test dataset par application run karte hain.
+
+Evaluator check karta hai ki answer correct hai ya nahi.
+
+Production traces se real failures identify karke unhe evaluation dataset mein add kar sakte hain.
+
+## Production Engineering
+
+- Golden dataset maintain karo.
+- Prompt versions track karo.
+- Model versions compare karo.
+- Quality threshold define karo.
+- Production feedback ko offline tests mein convert karo.
+
+---
+
+# WORKFLOW 10: PRODUCTION-GRADE AI APPLICATION
+
+## Use Case
+Complete AI application jo reliable, scalable, observable aur secure ho.
+
+## Architecture
+
+Client
+   ↓
+API Gateway
+   ↓
+Authentication
+   ↓
+Rate Limiting
+   ↓
+FastAPI
+   ↓
+LangGraph Workflow
+   ↓
+ ┌──────────┬──────────┬──────────┐
+ │ LLM      │ RAG      │ Tools    │
+ └──────────┴──────────┴──────────┘
+   ↓
+Validation
+   ↓
+Guardrails
+   ↓
+Response
+
+Supporting Systems:
+
+- PostgreSQL
+- Vector Database
+- Redis / Cache
+- Checkpointer
+- LangSmith
+- Secrets Manager
+- Background Workers
+
+## Production Concepts
+
+1. Async execution
+2. Streaming
+3. Retry policies
+4. Exponential backoff
+5. Timeouts
+6. Rate limiting
+7. Concurrency control
+8. Caching
+9. Idempotency
+10. Observability
+11. Evaluation
+12. Authentication
+13. Authorization
+14. Data privacy
+15. Cost optimization
+
+## Hinglish Explanation
+
+Production AI application sirf LLM aur prompt ka combination nahi hota.
+
+Application ko handle karna hota hai:
+
+- User authentication
+- API failures
+- Model latency
+- Token limits
+- Tool errors
+- Database failures
+- Security
+- Monitoring
+- Deployment
+
+LangGraph workflow orchestration provide karta hai, lekin application-level reliability aur security tumhe design karni hoti hai.
+
+---
+
+# MASTER LANGGRAPH DESIGN PATTERN
+
+Production workflow design karte waqt ye pattern follow karo:
+
+1. User Input
+2. Input Validation
+3. Intent Classification
+4. State Initialization
+5. Retrieval / Tool Execution
+6. Result Validation
+7. Conditional Routing
+8. Retry / Recovery
+9. Human Approval if required
+10. Final Response
+11. Logging and Evaluation
+
+---
+
+# LANGCHAIN VS LANGGRAPH
+
+## LangChain Use Karo Jab:
+
+- Simple LLM application build karni ho.
+- Prompt + Model + Parser pipeline ho.
+- Basic RAG implement karna ho.
+- Tool-calling agent banana ho.
+- Components quickly integrate karne hon.
+
+## LangGraph Use Karo Jab:
+
+- Workflow multiple steps ka ho.
+- Conditional routing required ho.
+- State maintain karni ho.
+- Human approval chahiye.
+- Workflow pause/resume hona chahiye.
+- Retry aur recovery control karna ho.
+- Multi-agent orchestration required ho.
+
+---
+
+# AI ENGINEERING LEARNING ROADMAP
+
+Phase 1:
+LangChain Models, Prompts, Runnables, Output Parsers
+
+Phase 2:
+Document Loaders, Embeddings, Vector Stores, Retrievers
+
+Phase 3:
+RAG, Hybrid Search, Reranking, Query Transformation
+
+Phase 4:
+Tools, Agents, Structured Output, Tool Validation
+
+Phase 5:
+LangGraph State, Nodes, Edges, Conditional Routing
+
+Phase 6:
+Checkpointing, Persistence, Human-in-the-Loop
+
+Phase 7:
+Evaluation, Tracing, Monitoring, Guardrails
+
+Phase 8:
+FastAPI, Async, Docker, Deployment, Scaling
+
+---
+
+# FINAL AI ENGINEERING PRINCIPLE
+
+LangChain tumhe AI components connect karna sikhata hai.
+
+LangGraph tumhe AI workflows control karna sikhata hai.
+
+Production AI Engineering tumhe ye sikhati hai ki system:
+
+- Correct answer de
+- Failures handle kare
+- Secure rahe
+- Scale kare
+- Cost-efficient ho
+- Monitor ho sake
+- Real users ke liye reliable ho
+
+Best learning strategy:
+
+Build these 10 workflows as separate projects, then combine them into one production-grade AI application.
