@@ -1,0 +1,261 @@
+AI SECURITY STEP-1: PYTHON + NETWORKING + WEB SECURITY (100 CONCEPTS, HINGLISH)
+================================================================================
+Note: Sab practice sirf apne lab ya authorized systems par karo.
+OWASP list 2021 version ke hisaab se hai. Latest version owasp.org par check kar lena.
+
+
+PART A: PYTHON FOR SECURITY (1-20)
+----------------------------------
+1. Variables aur data types: int, float, str, bool, None. Security mein input hamesha str aata hai, use validate karke hi type convert karo.
+
+2. List, tuple, set, dict: logs, IPs aur JSON data inhi mein store hota hai. Set duplicate IPs hatane ke kaam aata hai.
+
+3. Conditions aur loops (if, for, while): brute-force detection, log scanning aur rule checks mein use hote hain.
+
+4. Functions: chhote reusable security checks banao, jaise is_valid_email() ya is_private_ip().
+
+5. Modules aur packages: import se libraries use hoti hain. Sirf trusted packages install karo, typosquatting se bacho.
+
+6. File handling: log files, CSV aur config padhna. Hamesha with open(...) use karo taaki file apne aap close ho.
+
+7. Exception handling (try/except): crash se bachata hai. Par error message mein internal details (path, query) user ko mat dikhao.
+
+8. Regex (re module): log parsing, email/phone validation aur pattern matching. Bahut complex regex ReDoS (slow regex DoS) bana sakta hai.
+
+9. JSON handling: APIs ka data format. json.loads() se parse karo, aur parse ke baad fields validate karo.
+
+10. String formatting aur f-strings: user input ko seedha SQL ya shell command mein format mat karo (injection ka rasta).
+
+11. Virtual environment (venv): har project ke dependencies alag rakho, taaki conflicts aur risk kam ho.
+
+12. pip aur requirements.txt: versions pin karo (flask==3.0.0). pip-audit se vulnerable packages check karo.
+
+13. requests library: HTTP calls karne ke liye. Hamesha timeout do aur HTTPS certificate verification band mat karo (verify=False galat hai).
+
+14. socket module: low-level network programming. Simple port check ya client-server samajhne ke liye.
+
+15. subprocess module: OS command run karta hai. shell=True aur user input ka combination command injection laata hai. List form use karo.
+
+16. Safe parsing: eval(), exec() aur pickle.loads() untrusted data par kabhi mat chalao. Code execution ho sakta hai.
+
+17. Hashing (hashlib): SHA-256 jaise functions se integrity check hoti hai. Passwords ke liye alag algorithm chahiye (bcrypt/argon2).
+
+18. secrets module: tokens, OTP aur API keys random banane ke liye. random module security ke liye safe nahi hai.
+
+19. Logging module: print ki jagah logging use karo. Log mein password, token ya PII mat likho.
+
+20. Virtual lab scripting: ek chhota script likho jo auth.log padhke failed logins count kare. Isse log analysis aur detection ka basic aata hai.
+
+
+PART B: NETWORKING BASICS (21-45)
+---------------------------------
+21. Network kya hai: devices ka group jo data share karta hai. LAN (ghar/office), WAN (bada area), Internet (networks ka network).
+
+22. OSI model (7 layers): Physical, Data Link, Network, Transport, Session, Presentation, Application. Troubleshooting aur attack layer samajhne ke kaam aata hai.
+
+23. TCP/IP model (4 layers): Link, Internet, Transport, Application. Real duniya mein yehi use hota hai.
+
+24. IP address: device ki network pehchaan. IPv4 (192.168.1.10) aur IPv6 (lamba hex format).
+
+25. Public vs private IP: private ranges 10.x.x.x, 172.16-31.x.x, 192.168.x.x. Internet par direct route nahi hote.
+
+26. Subnetting aur CIDR: network ko chhote hisson mein todna (jaise /24 matlab 256 addresses). Segmentation ke liye zaroori.
+
+27. MAC address: network card ka hardware address. Local network (Layer 2) par use hota hai.
+
+28. Ports: ek IP par alag services alag port par chalti hain. 22 SSH, 80 HTTP, 443 HTTPS, 53 DNS, 3306 MySQL, 5432 PostgreSQL.
+
+29. TCP: reliable, connection-oriented protocol. Data ordered aur confirmed pahunchta hai.
+
+30. TCP 3-way handshake: SYN, SYN-ACK, ACK. SYN flood attack isi process ko overload karta hai.
+
+31. UDP: fast par unreliable, connectionless. DNS, streaming aur gaming mein use hota hai.
+
+32. ICMP aur ping: host alive hai ya nahi check karne ke liye. traceroute se path dikhta hai.
+
+33. DNS: domain name ko IP mein badalta hai (google.com se IP). Internet ki phonebook jaisa.
+
+34. DNS records: A (IPv4), AAAA (IPv6), CNAME (alias), MX (mail), TXT (verification/SPF). 
+
+35. DNS attacks: cache poisoning, DNS spoofing, DNS tunneling. DNSSEC aur trusted resolvers se defense.
+
+36. DHCP: devices ko automatic IP deta hai. Rogue DHCP server ek risk hai.
+
+37. ARP: IP se MAC address nikalta hai. ARP spoofing se local network mein man-in-the-middle ho sakta hai.
+
+38. NAT: private IPs ko ek public IP ke peeche chhupata hai. Ghar ke routers mein hota hai.
+
+39. Router, switch, hub: router networks ko jodta hai, switch devices ko jodta hai, hub purana aur insecure hai.
+
+40. Firewall: rules ke hisaab se traffic allow ya block karta hai. Stateful aur stateless dono types hote hain.
+
+41. Proxy aur reverse proxy: proxy client ki taraf se request bhejta hai. Reverse proxy server ke aage load balancing, caching aur protection deta hai.
+
+42. VPN: encrypted tunnel jo traffic ko secure karta hai. Remote access aur privacy ke liye.
+
+43. IDS aur IPS: IDS suspicious traffic ko detect karta hai, IPS use block bhi karta hai. Snort aur Suricata examples hain.
+
+44. Common network attacks: port scanning, sniffing, MITM, DoS/DDoS, spoofing, brute force.
+
+45. Network tools: ping, traceroute, nslookup/dig, netstat/ss, nmap, Wireshark. Wireshark se packets dekhna sabse sikhaane wala hai (sirf apne network par).
+
+
+PART C: WEB FUNDAMENTALS (46-60)
+--------------------------------
+46. Client-server model: browser (client) request bhejta hai, server response deta hai.
+
+47. HTTP: web ka communication protocol. Stateless hota hai, yaani har request alag hoti hai.
+
+48. HTTPS: HTTP plus TLS encryption. Data ko sniffing aur tampering se bachata hai.
+
+49. HTTP methods: GET (data lena), POST (data bhejna), PUT/PATCH (update), DELETE (hatana), OPTIONS, HEAD.
+
+50. Status codes: 200 OK, 301/302 redirect, 400 bad request, 401 unauthorized, 403 forbidden, 404 not found, 500 server error.
+
+51. HTTP headers: request aur response ke metadata. Security headers yahin se lagte hain.
+
+52. Cookies: browser mein stored chhota data, aksar session ID ke liye. Flags: HttpOnly, Secure, SameSite.
+
+53. Sessions: server user ko login ke baad pehchanta hai session ID se. Session hijacking tab hota hai jab ID chori ho jaye.
+
+54. URL structure: scheme://host:port/path?query#fragment. Query parameters user-controlled hote hain, isliye untrusted maano.
+
+55. HTML, CSS, JavaScript: browser ke teen building blocks. JavaScript injection (XSS) isi par based hai.
+
+56. Same-Origin Policy (SOP): ek origin ki script dusre origin ka data seedha nahi padh sakti. Origin matlab scheme + host + port.
+
+57. CORS: SOP ko controlled tarike se relax karta hai. Galat config (Access-Control-Allow-Origin: * with credentials) risk hai.
+
+58. REST API: resources par HTTP methods se kaam. JSON format common hai. Har endpoint par auth aur validation chahiye.
+
+59. Web server aur backend: Nginx/Apache request lete hain, backend (FastAPI/Flask/Django) logic chalata hai, DB data rakhta hai.
+
+60. Browser developer tools: Network tab, cookies, storage aur console dekhne ke liye. Web security seekhne ka pehla tool.
+
+
+PART D: OWASP TOP 10 WEB (61-80)
+--------------------------------
+61. OWASP kya hai: Open Worldwide Application Security Project. Free resources aur Top 10 risk list banata hai.
+
+62. A01 Broken Access Control: user ko wo access mil jata hai jo nahi milna chahiye. Sabse common web risk.
+    Defense: server-side authorization har request par, deny by default.
+
+63. IDOR (Insecure Direct Object Reference): URL mein /resume/123 ko 124 karke dusre ka data dekh lena.
+    Defense: har object par ownership check (resource user ka hai ya nahi).
+
+64. Privilege escalation: normal user ka admin functions tak pahunchna (vertical), ya dusre user ke data tak (horizontal).
+    Defense: role-based access control aur server-side checks.
+
+65. A02 Cryptographic Failures: sensitive data bina encryption ke ya weak crypto ke saath. Pehle ise "Sensitive Data Exposure" kehte the.
+    Defense: HTTPS, strong algorithms, data at rest encryption, keys ka sahi management.
+
+66. A03 Injection: untrusted data command ya query ka hissa ban jata hai. SQL, NoSQL, OS command, LDAP.
+    Defense: parameterized queries, input validation, least privilege DB user.
+
+67. SQL Injection (SQLi): input se SQL query badal jati hai.
+    Galat: query = "SELECT * FROM users WHERE name='" + name + "'"
+    Sahi: cursor.execute("SELECT * FROM users WHERE name = %s", (name,))
+
+68. Cross-Site Scripting (XSS): attacker ki JavaScript doosre user ke browser mein chalti hai.
+    Types: Stored (DB mein save), Reflected (URL se), DOM-based (client side).
+    Defense: output encoding, CSP, framework ka auto-escaping, HTML sanitize.
+
+69. OS Command Injection: input se system command chal jati hai.
+    Defense: shell=True avoid karo, allow-list use karo, library functions prefer karo.
+
+70. A04 Insecure Design: design level par security missing, sirf code bug nahi.
+    Defense: threat modeling, secure design patterns, abuse cases likhna.
+
+71. A05 Security Misconfiguration: default passwords, debug mode on, unnecessary services, open cloud buckets, verbose errors.
+    Defense: hardening, minimal setup, automated config checks.
+
+72. A06 Vulnerable and Outdated Components: purani libraries ya framework known vulnerabilities ke saath.
+    Defense: dependency scanning (pip-audit, Dependabot), regular updates.
+
+73. A07 Identification and Authentication Failures: weak passwords, brute force allowed, session fixation, MFA missing.
+    Defense: strong password policy, MFA, rate limiting, secure session handling.
+
+74. A08 Software and Data Integrity Failures: unsigned updates, insecure CI/CD, untrusted deserialization.
+    Defense: signature/hash verification, trusted sources, pipeline protection.
+
+75. Insecure Deserialization: untrusted data ko object mein badalna (jaise pickle) code execution laa sakta hai.
+    Defense: JSON jaise safe formats, integrity checks, untrusted pickle kabhi nahi.
+
+76. A09 Security Logging and Monitoring Failures: attacks hue par pata hi nahi chala.
+    Defense: login failures, access denials aur important events log karo, alerts lagao.
+
+77. A10 Server-Side Request Forgery (SSRF): server ko majboor karna ki wo attacker ke diye URL par request bheje (internal services ya cloud metadata tak pahunch).
+    Defense: URL allow-list, internal IP ranges block, metadata endpoint protection.
+
+78. CSRF (Cross-Site Request Forgery): logged-in user ke browser se attacker unwanted request bhejwata hai.
+    Defense: CSRF tokens, SameSite cookies, important actions par re-auth.
+
+79. Path Traversal: input se ../../etc/passwd jaise paths ke zariye server ki files padhna.
+    Defense: path normalize karo, allow-list, user input se direct file path mat banao.
+
+80. Insecure File Upload: malicious file upload (web shell, oversized file, fake extension).
+    Defense: type aur size check, content scan, random file names, upload folder ko execute-disabled rakho, files ko web root se bahar store karo.
+
+
+PART E: AUTHENTICATION, CRYPTO AUR SESSION SECURITY (81-90)
+-----------------------------------------------------------
+81. Authentication vs Authorization: authentication matlab "tum kaun ho", authorization matlab "tumhe kya karne ki permission hai".
+
+82. Password storage: plain text ya simple SHA-256 mat rakho. bcrypt, scrypt ya argon2 use karo, salt ke saath.
+
+83. Salting aur hashing: salt har password ke liye random value hai, taaki same password ka hash alag aaye aur rainbow tables fail hon.
+
+84. MFA / 2FA: password ke saath doosra factor (OTP, authenticator app, hardware key). Account takeover bahut kam ho jata hai.
+
+85. JWT (JSON Web Token): signed token jo login ke baad diya jata hai. Expiry rakho, strong secret use karo, alg=none jaise attacks ke liye library settings check karo.
+
+86. OAuth 2.0 aur OpenID Connect: "Login with Google" jaise flows. Authorization aur identity ke liye standard protocols.
+
+87. Symmetric vs asymmetric encryption: symmetric mein ek hi key (AES, tez). Asymmetric mein public aur private key (RSA, ECC), key exchange aur signatures ke kaam aata hai.
+
+88. TLS/SSL certificates: server ki pehchaan prove karte hain aur connection encrypt karte hain. Certificate expiry aur chain verification zaroori hai.
+
+89. Rate limiting aur account lockout: brute force aur credential stuffing rokne ke liye. Attempts ke baad delay ya CAPTCHA lagao.
+
+90. Secrets management: API keys aur DB passwords code ya Git mein nahi. .env, secret manager aur rotation use karo. .gitignore mein .env daalo.
+
+
+PART F: DEFENSE, TOOLS AUR PRACTICE (91-100)
+--------------------------------------------
+91. Input validation aur output encoding: input ko allow-list se check karo, aur output ko context ke hisaab se encode karo. Ye dono mil kar injection ko rokte hain.
+
+92. Security headers: Content-Security-Policy, X-Content-Type-Options: nosniff, X-Frame-Options (clickjacking se bachav), Strict-Transport-Security (HSTS), Referrer-Policy.
+
+93. Clickjacking: attacker aapki site ko invisible frame mein dikhakar user se click karwata hai. Defense: frame-ancestors CSP ya X-Frame-Options.
+
+94. Error handling: user ko generic message dikhao, details sirf internal logs mein rakho. Stack trace public nahi hona chahiye.
+
+95. Principle of least privilege: har user, service aur DB account ko sirf utni permission jitni zaroori ho.
+
+96. Defense in depth: ek hi control par depend mat karo. Validation, auth, logging, network rules aur monitoring ek saath lagao.
+
+97. Threat modeling basics (STRIDE): Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege. Design ke waqt pooche: "yahan kya galat ho sakta hai?"
+
+98. Security testing types: SAST (code scan), DAST (running app test), SCA (dependency scan), manual pen test aur code review.
+
+99. Practice tools aur labs (legal): DVWA, OWASP Juice Shop, WebGoat, PortSwigger Web Security Academy, TryHackMe, Hack The Box. Tools: Burp Suite Community, OWASP ZAP, Nmap, Wireshark.
+
+100. AI security se connection: AI apps bhi web apps hote hain. Jo bhi in 99 concepts mein seekha (injection, access control, SSRF, secrets, logging), wo LLM apps par bhi lagta hai. Isi foundation par prompt injection, RAG security aur agent security samajh aati hai.
+
+
+30-DIN KA STEP-1 PLAN
+---------------------
+Week 1: Python basics + security scripting (concepts 1-20). Roz ek chhota script likho.
+Week 2: Networking (21-45). Wireshark aur nmap apne local network par try karo.
+Week 3: Web fundamentals + OWASP Top 10 (46-80). Juice Shop ya DVWA par har bug ek baar reproduce karo.
+Week 4: Auth/crypto + defense (81-100). Apni ek chhoti FastAPI app banao aur uski threat model list likho.
+
+STEP-1 COMPLETE HONE KA CHECKLIST
+---------------------------------
+[ ] Python mein log parser aur chhota port checker likha
+[ ] OSI/TCP-IP, DNS aur TCP handshake explain kar sakta hoon
+[ ] HTTP request/response aur cookies/session samajh aaye
+[ ] OWASP Top 10 ke 10 items apne words mein bata sakta hoon
+[ ] SQLi, XSS aur IDOR ko lab mein ek baar chalaya
+[ ] Ek app mein password hashing, JWT aur rate limiting lagaya
+[ ] Ek chhoti app ka threat model likha
