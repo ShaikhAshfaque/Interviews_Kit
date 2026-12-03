@@ -1,0 +1,392 @@
+DOMAIN 1: Fundamentals (1-10)
+
+=== DOMAIN 1: CYBERSECURITY FUNDAMENTALS ===
+
+ARCHITECTURE (Defense in Depth):
+[Policy/People] -> [Perimeter] -> [Network] -> [Host] -> [App] -> [Data]
+   Har layer fail ho sakti hai, isliye multiple layers lagate hain.
+
+1. CIA Triad: Confidentiality (sirf authorized dekhe), Integrity (data change na ho), Availability (service chalti rahe).
+2. AAA: Authentication (kaun ho), Authorization (kya kar sakte ho), Accounting (kya kiya, log).
+3. Defense in Depth: Ek control pe bharosa nahi, kai layers lagao taaki ek tootne par bhi bachav ho.
+4. Least Privilege: User/process ko sirf utni permission do jitni kaam ke liye zaroori hai.
+5. Separation of Duties: Ek insaan ke paas poora control nahi, e.g. maker aur approver alag.
+6. Attack Surface: Jitne entry points (ports, APIs, users) khule hain, utna attack surface bada.
+7. Threat, Vulnerability, Risk: Threat = khatra, Vulnerability = kamzori, Risk = dono ka impact x likelihood.
+8. Non-Repudiation: Koi action karke mukar nahi sakta (digital signature, audit logs).
+9. Security by Design: Security ko end mein nahi, design phase se hi build karna.
+10. Kill Chain: Attack ke stages: Recon > Weaponize > Deliver > Exploit > Install > C2 > Action.
+
+DOMAIN 2: Network Security (11-20)
+
+=== DOMAIN 2: NETWORK SECURITY ===
+
+ARCHITECTURE:
+Internet -> [Edge Firewall] -> [DMZ: Web/Mail] -> [Internal FW] -> [LAN/Servers]
+                 |                                      |
+              [IDS/IPS]                             [NAC + VLANs]
+
+11. Firewall (Stateful): Connection state track karta hai, sirf valid reply traffic allow karta hai.
+12. NGFW: Firewall + app awareness + IPS + TLS inspection ek hi device mein.
+13. IDS vs IPS: IDS sirf alert deta hai, IPS traffic ko block bhi karta hai (inline).
+14. DMZ: Public-facing servers ko internal network se alag zone mein rakhna.
+15. Network Segmentation/VLAN: Network ko chhote zones mein todna taaki attacker poore network mein na faile.
+16. VPN (IPsec/SSL): Untrusted network par encrypted tunnel banana.
+17. NAC (802.1X): Device network join karne se pehle identity/health verify karta hai.
+18. DDoS Mitigation: Scrubbing, rate limiting, anycast, CDN se flood traffic absorb karna.
+19. DNS Security: DNSSEC, DNS filtering, sinkholing se DNS poisoning aur C2 rokna.
+20. Port Scanning/Recon: Nmap jaise tools se open ports aur services ka pata lagana (attacker aur defender dono use karte hain).
+
+DOMAIN 3: Cryptography (21-30)
+
+=== DOMAIN 3: CRYPTOGRAPHY ===
+
+ARCHITECTURE (TLS Handshake, simple):
+Client --ClientHello--> Server
+Client <--Cert + KeyShare-- Server
+Client verifies Cert (CA chain) -> Session Key derive
+Client <==== AES-GCM encrypted data ====> Server
+
+21. Symmetric Encryption: Ek hi key se encrypt/decrypt (AES), fast hota hai bulk data ke liye.
+22. Asymmetric Encryption: Public/private key pair (RSA, ECC), key exchange aur signatures ke liye.
+23. Hashing: One-way function (SHA-256), integrity check ke liye; wapas original nahi milta.
+24. Salting + KDF: Password hash se pehle random salt; bcrypt/Argon2 se brute force slow karte hain.
+25. Digital Signature: Private key se sign, public key se verify; integrity + non-repudiation milta hai.
+26. PKI & Certificates: CA trust chain jo public key ko identity se bind karti hai (X.509).
+27. TLS/SSL: Transport par encryption + server authentication; TLS 1.3 abhi best practice hai.
+28. Perfect Forward Secrecy: Har session ki alag ephemeral key, toh future mein long-term key leak hone par bhi purana traffic safe.
+29. HMAC: Hash + secret key se message authenticity aur integrity verify karna.
+30. Key Management (KMS/HSM): Keys ko hardware/managed service mein store, rotate aur access-control karna.
+
+DOMAIN 4: Identity & Access Management (31-40)
+
+=== DOMAIN 4: IAM ===
+
+ARCHITECTURE (SSO Flow):
+User -> [App/SP] -> redirect -> [IdP: Okta/Azure AD] -> MFA
+User <- token (SAML/OIDC) <- IdP -> App validates token -> Access
+
+31. MFA: Password + doosra factor (OTP, token, biometric); phishing resistant ho to FIDO2 best.
+32. SSO: Ek login se multiple apps access, central control aur kam password fatigue.
+33. SAML vs OIDC vs OAuth2: SAML enterprise SSO, OIDC identity layer, OAuth2 sirf authorization (delegated access).
+34. RBAC: Role ke basis par permissions (Analyst, Admin).
+35. ABAC: Attributes (department, location, time) ke basis par dynamic access decision.
+36. PAM: Privileged accounts ke liye vault, session recording, just-in-time access.
+37. Kerberos: Ticket-based auth (KDC, TGT, TGS) jo Active Directory mein use hota hai.
+38. Pass-the-Hash/Ticket: Stolen hash ya ticket reuse karke bina password ke login karna.
+39. Golden/Silver Ticket: Forged Kerberos tickets; golden ticket krbtgt hash se banta hai.
+40. Identity Governance (IGA): Joiner-Mover-Leaver process, access reviews, orphan accounts hatana.
+
+DOMAIN 5: Web Application Security (41-50)
+
+=== DOMAIN 5: WEB APP SECURITY ===
+
+ARCHITECTURE:
+User -> [CDN/WAF] -> [Load Balancer] -> [Web/App Server] -> [DB]
+             |                               |
+        bot/rate rules               input validation, authz
+
+41. SQL Injection: User input se DB query badal dena; fix = parameterized queries.
+42. XSS: Victim ke browser mein attacker ka JavaScript chalna; fix = output encoding + CSP.
+43. CSRF: Logged-in user se unknown request karwana; fix = CSRF token, SameSite cookies.
+44. SSRF: Server ko force karna ki woh internal/cloud metadata URLs fetch kare.
+45. IDOR/Broken Access Control: ID badal kar doosre ka data dekhna; fix = server-side authz check.
+46. XXE: XML parser se external entities load karwa ke files padhna.
+47. Insecure Deserialization: Untrusted serialized object se remote code execution.
+48. OWASP Top 10: Web risks ki standard list (Access Control, Crypto Failures, Injection, etc.).
+49. WAF: Web layer par malicious requests filter karta hai, par code fix ka replacement nahi.
+50. Session Management: Secure/HttpOnly cookies, short expiry, rotation; session fixation/hijack se bachav.
+
+DOMAIN 6: Endpoint & Malware (51-60)
+
+=== DOMAIN 6: ENDPOINT & MALWARE ===
+
+ARCHITECTURE:
+[Endpoint + EDR Agent] -> telemetry -> [EDR Console/XDR] -> [SIEM/SOAR]
+   process, file, network, registry events          auto-isolate / response
+
+51. EDR: Endpoint par behavior monitor karke detect, investigate aur isolate karna.
+52. Antivirus vs EDR: AV mostly signature based, EDR behavior aur visibility deta hai.
+53. Ransomware: Files encrypt karke fidya maangna; backup, segmentation, EDR se defense.
+54. Trojan/Backdoor/RAT: Legit dikhne wala malware jo remote access deta hai.
+55. Fileless Malware: Memory/PowerShell/WMI mein chalta hai, disk par kam trace.
+56. Persistence: Registry Run keys, scheduled tasks, services se reboot ke baad bhi malware zinda.
+57. Privilege Escalation: Normal user se admin/SYSTEM banna (misconfig, kernel exploit).
+58. Process Injection: Legit process ke memory mein malicious code daalna (detection chhupane ke liye).
+59. Sandboxing: Suspicious file ko isolated environment mein chala ke behavior dekhna.
+60. Application Whitelisting: Sirf approved apps ko chalne dena (AppLocker, WDAC).
+
+DOMAIN 7: SOC & SIEM (61-70)
+
+=== DOMAIN 7: SOC & SIEM ===
+
+ARCHITECTURE:
+[Logs: FW, AD, EDR, Cloud, App]
+        |
+   [Collector/Connector] -> [Parser/Normalizer] -> [Correlation Engine]
+        |                                               |
+   [Data Lake]                                   [Alert] -> [Ticket/SOAR]
+        |                                               |
+   [Dashboards: Grafana]                       [L1 -> L2 -> L3 Analyst]
+
+61. SIEM: Logs collect, normalize, correlate karke security alerts banata hai (ArcSight, Sentinel, Splunk).
+62. Log Normalization: Alag formats ke logs ko common schema mein badalna.
+63. Correlation Rule: Multiple events jodkar attack pattern pakadna (e.g. 10 failed login + 1 success).
+64. Use Case Development: Threat scenario ko detection rule mein convert karna aur tune karna.
+65. False Positive/Negative: FP = galat alert, FN = real attack miss; tuning ka goal dono kam karna.
+66. SOAR: Playbooks se repetitive response automate karna (block IP, disable user).
+67. SOC Tiers (L1/L2/L3): L1 triage, L2 investigation, L3 hunting aur engineering.
+68. Alert Triage: Severity, asset criticality aur context se decide karna ki alert real hai ya nahi.
+69. KQL/SPL/AQL Queries: SIEM mein data search karne ki query languages.
+70. SOC Metrics: MTTD, MTTR, alert volume, FP rate se SOC performance measure hota hai.
+
+DOMAIN 8: Threat Intel & Hunting (71-80)
+
+=== DOMAIN 8: THREAT INTEL & HUNTING ===
+
+ARCHITECTURE:
+[OSINT/Feeds/ISAC] -> [TIP Platform] -> IOCs -> [SIEM/EDR/FW blocklists]
+                                    \-> TTPs -> [Hunt Hypothesis] -> [Hunt Queries]
+
+71. IOC: Evidence of compromise jaise IP, hash, domain.
+72. TTP: Attacker ka behavior (Tactics, Techniques, Procedures); IOC se zyada durable.
+73. MITRE ATT&CK: Real attacker techniques ka knowledge base, detection coverage map karne ke liye.
+74. Pyramid of Pain: Hash block karna aasan, TTP badalna attacker ke liye sabse mushkil.
+75. Threat Hunting: Alert ka wait kiye bina hypothesis se proactively threat dhoondhna.
+76. Diamond Model: Adversary, Capability, Infrastructure, Victim ke relation se intrusion analyse karna.
+77. APT: Advanced Persistent Threat, lamba, targeted aur well-funded attack campaign.
+78. STIX/TAXII: Threat intel ko structured format mein share karne ka standard.
+79. YARA/Sigma Rules: YARA file/malware patterns ke liye, Sigma log detection ke liye.
+80. Threat Modeling (STRIDE): Design stage par threats dhoondhna (Spoofing, Tampering, Repudiation, Info disclosure, DoS, EoP).
+
+DOMAIN 9: Incident Response & Forensics (81-90)
+
+=== DOMAIN 9: INCIDENT RESPONSE & FORENSICS ===
+
+ARCHITECTURE (NIST IR Lifecycle):
+Preparation -> Detection & Analysis -> Containment -> Eradication -> Recovery
+      ^                                                                 |
+      +------------------ Lessons Learned <----------------------------+
+
+81. Incident Response Plan: Pehle se defined roles, steps aur communication ka plan.
+82. Containment: Short-term isolate (network cut) aur long-term fix (clean rebuild).
+83. Eradication: Malware, backdoor aur compromised accounts poori tarah hatana.
+84. Chain of Custody: Evidence ka record ki kisne kab handle kiya, legal validity ke liye.
+85. Order of Volatility: Pehle RAM, phir network state, phir disk; volatile data pehle collect karo.
+86. Disk/Memory Forensics: Disk image aur RAM dump se artifacts nikalna (Volatility, Autopsy).
+87. Timeline Analysis: Events ko time order mein jodkar attack story banana.
+88. Root Cause Analysis: Breach kaise hua, yeh pata karke dobara na hone dena.
+89. Post-Incident Review: Lessons learned meeting, detection aur process improve karna.
+90. Tabletop Exercise: Bina real attack ke team ke saath scenario discuss karke readiness test karna.
+
+DOMAIN 10: Cloud Security (91-100)
+
+=== DOMAIN 10: CLOUD SECURITY ===
+
+ARCHITECTURE (Shared Responsibility):
+[Provider: hardware, hypervisor, physical, global network]
+-----------------------------------------------------------
+[Customer: IAM, data, OS config, network rules, apps]
+
+91. Shared Responsibility Model: Cloud provider infra secure karta hai, customer apna config aur data.
+92. Cloud IAM: Roles aur policies se kaun resource access kare, sabse badi misconfig jagah.
+93. CSPM: Cloud misconfigurations (public S3, open SG) continuously detect karta hai.
+94. CWPP: Cloud workloads (VM, container) ko runtime protect karna.
+95. CASB: Users aur SaaS apps ke beech visibility aur policy enforcement.
+96. Security Groups/NACL: Cloud firewall rules, instance level aur subnet level.
+97. Cloud Logging: CloudTrail, Azure Activity Logs, GCP Audit Logs se API activity track karna.
+98. Metadata Service Abuse: SSRF se instance credentials churana; IMDSv2 se rokte hain.
+99. Secrets Management: Keys/passwords ko Vault, Secrets Manager mein rakhna, code mein nahi.
+100. Cloud Landing Zone: Multi-account setup with guardrails, logging aur baseline policies.
+
+DOMAIN 11: Zero Trust & Architecture (101-110)
+
+=== DOMAIN 11: ZERO TRUST & SECURITY ARCHITECTURE ===
+
+ARCHITECTURE:
+User/Device -> [Policy Enforcement Point] <-> [Policy Decision Point]
+                         |                         |
+                  [Resource]            [Identity + Device Posture + Risk]
+
+101. Zero Trust: "Never trust, always verify", location se trust nahi, har request verify.
+102. Microsegmentation: Workload level par chhote zones, lateral movement rokne ke liye.
+103. ZTNA: VPN ki jagah app-level access based on identity aur posture.
+104. SASE: Network + security services (SWG, CASB, ZTNA) cloud se deliver.
+105. Assume Breach: Maan ke chalo ki attacker andar hai, detection aur containment design karo.
+106. Security Zones & Trust Levels: Alag sensitivity ke zones aur unke beech controlled flow.
+107. Reference Architectures (SABSA/TOGAF): Business needs se security design align karna.
+108. Secure Enclaves/TEE: Hardware mein isolated memory jahan sensitive computation hoti hai.
+109. Immutable Infrastructure: Server patch nahi, replace karte hain; drift aur persistence kam.
+110. Resilience & DR: Backup, failover, RTO/RPO se attack ke baad bhi service chalna.
+
+DOMAIN 12: Vulnerability & Pentesting (111-120)
+
+=== DOMAIN 12: VULNERABILITY MANAGEMENT & PENTEST ===
+
+ARCHITECTURE:
+Asset Inventory -> Scan -> Prioritize (CVSS+Context) -> Patch/Mitigate -> Verify -> Report
+                     ^                                                          |
+                     +---------------------- Repeat ----------------------------+
+
+111. CVE/CWE/CVSS: CVE = specific bug ID, CWE = bug type, CVSS = severity score.
+112. EPSS/KEV: Exploit hone ki probability aur actively exploited vulnerabilities ki list.
+113. Vulnerability Scanning: Nessus/Qualys se known weaknesses automatic dhoondhna.
+114. Patch Management: Test, deploy aur verify cycle, critical patches pehle.
+115. Penetration Testing: Authorized simulated attack jo real exploitability prove kare.
+116. Black/Grey/White Box: Tester ko kitni information di jaati hai uske hisab se type.
+117. Red/Blue/Purple Team: Red attack, Blue defend, Purple dono ka collaboration.
+118. Zero-Day: Ya to vendor ko pata nahi ya patch nahi; sabse khatarnak.
+119. Exploit Chaining: Chhoti weaknesses jodkar bada impact (e.g. SSRF + metadata + IAM).
+120. Bug Bounty/VDP: Researchers ko responsibly vulnerabilities report karne ka program.
+
+DOMAIN 13: Attack Techniques (121-130)
+
+=== DOMAIN 13: ATTACK TECHNIQUES ===
+
+ARCHITECTURE (Typical Intrusion):
+Phishing -> Foothold -> Priv Esc -> Credential Dump -> Lateral Move -> Domain Admin -> Exfil/Ransom
+
+121. Phishing/Spear Phishing: Fake mail/link se credentials ya malware delivery; spear = targeted.
+122. Credential Stuffing: Leaked passwords ko doosri sites par automatically try karna.
+123. Brute Force/Password Spray: Many passwords ek account par ya ek password many accounts par.
+124. Man-in-the-Middle: Do parties ke beech traffic intercept ya modify karna.
+125. ARP/DNS Spoofing: Fake mapping se traffic redirect karna.
+126. Lateral Movement: Ek compromised machine se doosri machines tak failna (SMB, RDP, WMI).
+127. Living off the Land (LOLBins): Windows ke legit tools (certutil, powershell) se attack, detection mushkil.
+128. C2 Communication: Compromised host ka attacker server se beaconing (HTTP/DNS tunnel).
+129. Data Exfiltration: Chori ka data bahar bhejna (cloud storage, DNS, encrypted channels).
+130. Supply Chain Attack: Trusted vendor/software update compromise karke customers tak pahunchna.
+
+DOMAIN 14: DevSecOps & AppSec (131-140)
+
+=== DOMAIN 14: DEVSECOPS ===
+
+ARCHITECTURE (Secure CI/CD):
+Code -> [SAST + Secret Scan] -> Build -> [SCA/SBOM] -> Image Scan -> [DAST] -> Deploy -> [Runtime Monitor]
+
+131. Shift Left: Security testing development ke early stage mein laana.
+132. SAST: Source code scan, bina run kiye bugs dhoondhta hai.
+133. DAST: Running app par outside se attack simulate karta hai.
+134. SCA: Third-party libraries ki known vulnerabilities check karna.
+135. SBOM: Software ke andar kaunse components hain uski list.
+136. Secret Scanning: Code/Git mein API keys aur passwords detect karna.
+137. IaC Security: Terraform/CloudFormation scan karke misconfig deploy se pehle pakadna.
+138. Secure Code Review: Manual aur automated review for logic flaws.
+139. Dependency Confusion: Public package ko private package naam se upload karke malicious code chalwana.
+140. Signed Artifacts/Provenance: Build ka proof (SLSA, cosign) taaki tampered artifact deploy na ho.
+
+DOMAIN 15: Email & Social Engineering (141-150)
+
+=== DOMAIN 15: EMAIL SECURITY & SOCIAL ENGINEERING ===
+
+ARCHITECTURE:
+Internet Mail -> [Secure Email Gateway: SPF/DKIM/DMARC, AV, URL rewrite, Sandbox] -> Mailbox
+                                                                   |
+                                                            [User Report Button -> SOC]
+
+141. SPF: DNS mein listed servers hi domain ke naam se mail bhej sakte hain.
+142. DKIM: Mail par digital signature, content tamper detect hota hai.
+143. DMARC: SPF/DKIM result par policy (none/quarantine/reject) aur reporting.
+144. BEC: Business Email Compromise, executive impersonate karke payment fraud.
+145. Vishing/Smishing: Voice call aur SMS ke zariye social engineering.
+146. Pretexting: Jhoota scenario banakar victim se info nikalwana.
+147. Quishing: Malicious QR code se phishing.
+148. Email Header Analysis: Received, Return-Path, Auth results se spoofing pakadna.
+149. Security Awareness Training: Phishing simulation se human layer mazboot karna.
+150. Insider Threat: Employee/contractor se (intentional ya accidental) data loss ya sabotage.
+
+DOMAIN 16: GRC (151-160)
+
+=== DOMAIN 16: GOVERNANCE, RISK & COMPLIANCE ===
+
+ARCHITECTURE:
+[Policy] -> [Standards] -> [Procedures] -> [Controls] -> [Audit/Assurance] -> back to Policy
+
+151. Risk Assessment: Assets, threats, vulnerabilities identify karke risk score nikalna.
+152. Risk Treatment: Mitigate, Transfer, Accept ya Avoid.
+153. ISO 27001: ISMS ka international standard, risk based security management.
+154. NIST CSF: Identify, Protect, Detect, Respond, Recover framework.
+155. SOC 2/PCI DSS: SOC 2 service org controls, PCI DSS card data protection.
+156. GDPR/DPDP Act: Personal data privacy laws (EU aur India), consent aur breach notification.
+157. BCP/DR: Business continuity aur disaster recovery planning.
+158. Security Policies/Standards/Guidelines: Policy "kya", standard "kitna strict", procedure "kaise".
+159. Third-Party Risk: Vendors ki security posture assess karna.
+160. Security Metrics/KPIs: Patch SLA, MTTR, phishing click rate jaise measurable indicators.
+
+DOMAIN 17: Mobile, IoT & Telecom (161-170)
+
+=== DOMAIN 17: MOBILE, IoT & TELECOM SECURITY ===
+
+ARCHITECTURE (Telecom messaging, simplified):
+Sender App -> [SMPP Gateway] -> [SMSC] -> [Firewall/Filter] -> [Operator Network] -> Handset
+                                   |
+                            [Fraud Detection / Rate Limits]
+
+161. Mobile App Security (OWASP MASVS): Insecure storage, weak crypto, reverse engineering se bachav.
+162. Certificate Pinning: App sirf expected certificate ko trust kare, MITM mushkil.
+163. MDM/MAM: Mobile devices aur apps ko enterprise policy se manage karna.
+164. IoT Security: Default passwords, outdated firmware, weak protocols sabse badi problems.
+165. Firmware Analysis: Device firmware extract karke hardcoded secrets aur bugs dhoondhna.
+166. SIM Swap: Attacker number apne SIM par port karwake OTP chura leta hai.
+167. SS7/Diameter Attacks: Telecom signaling weakness se tracking, SMS interception.
+168. SMS Fraud (Grey Route, SMS Pumping, Spoofing): Illegal routes aur fake traffic se revenue aur trust loss.
+169. SMPP Security: Bind credentials, TLS, rate limit aur whitelist se gateway protect karna.
+170. Wireless Security (WPA3, Evil Twin, Rogue AP): Wi-Fi encryption aur fake access point attacks.
+
+DOMAIN 18: Container & Kubernetes Security (171-180)
+
+=== DOMAIN 18: CONTAINER & KUBERNETES SECURITY ===
+
+ARCHITECTURE:
+[Dev] -> [Registry + Image Scan] -> [K8s API Server (RBAC, Admission)] -> [Nodes/Pods]
+                                              |                               |
+                                     [Network Policy]                  [Runtime: Falco]
+
+171. Image Hardening: Minimal base image, non-root user, no extra tools.
+172. Image Scanning: Registry mein vulnerabilities aur secrets check karna (Trivy).
+173. Container Escape: Misconfig (privileged, host mounts) se host par pahunchna.
+174. Kubernetes RBAC: Users/service accounts ki API permissions control karna.
+175. Pod Security Standards: Privileged, hostPath jaise risky settings restrict karna.
+176. Network Policies: Pods ke beech traffic allow/deny rules.
+177. Admission Controllers (OPA/Kyverno): Deploy se pehle policy enforce karna.
+178. Secrets in K8s: Base64 encryption nahi hai; etcd encryption aur external vault use karo.
+179. Runtime Security (Falco): Container ke suspicious syscalls aur behavior detect karna.
+180. Service Mesh mTLS: Services ke beech encrypted aur authenticated communication.
+
+DOMAIN 19: AI/LLM Security (181-190)
+
+=== DOMAIN 19: AI / LLM SECURITY ===
+
+ARCHITECTURE (RAG App):
+User -> [Input Guardrail] -> [LLM + Retriever] -> [Vector DB / Tools] -> [Output Guardrail] -> User
+                                   |
+                          [Logging, Rate Limit, AuthZ per document]
+
+181. Prompt Injection: User ya document ke andar instructions jo model ka behavior hijack karein.
+182. Indirect Prompt Injection: Web page/file mein chhupe instructions jo RAG ya agent padhta hai.
+183. Jailbreak: Safety rules bypass karne ki techniques.
+184. Data Leakage: Model ya RAG se sensitive info bahar aana (system prompt, PII).
+185. Training Data Poisoning: Training/fine-tune data mein malicious samples daalna.
+186. Model Theft/Extraction: API queries se model ka behavior copy karna.
+187. Excessive Agency: Agent ko zyada tool permissions dena, galat action ka risk.
+188. Insecure Output Handling: LLM output ko bina validate kiye execute/render karna (XSS, command exec).
+189. OWASP Top 10 for LLM: LLM apps ke top risks ki list.
+190. AI Guardrails & Red Teaming: Input/output filters aur regular adversarial testing.
+
+DOMAIN 20: Data Security & Advanced Defense (191-200)
+
+=== DOMAIN 20: DATA SECURITY & ADVANCED DEFENSE ===
+
+ARCHITECTURE:
+[Discover/Classify] -> [Protect: Encrypt, Mask, DLP] -> [Control: IAM, Audit] -> [Monitor: DAM, SIEM]
+
+191. Data Classification: Public, Internal, Confidential, Restricted labels.
+192. DLP: Sensitive data ko email, USB, cloud se bahar jaane se rokna.
+193. Encryption at Rest/in Transit: Disk/DB par aur network par data encrypted rakhna.
+194. Tokenization/Masking: Real data ki jagah token ya masked value use karna.
+195. Database Activity Monitoring: DB queries aur admin actions ka audit.
+196. Backup 3-2-1 + Immutable: 3 copies, 2 media, 1 offsite; ransomware ke liye immutable copy.
+197. Deception (Honeypot/Honeytoken): Fake assets jo attacker ko trap karke early alert dein.
+198. UEBA: User behavior baseline se anomaly (impossible travel, odd hours) pakadna.
+199. XDR: Endpoint, network, cloud, email telemetry ko ek jagah correlate karna.
+200. Security Chaos/Resilience Testing: Controlled failure se verify karna ki detection aur response kaam karte hain.
