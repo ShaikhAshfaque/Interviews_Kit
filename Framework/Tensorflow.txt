@@ -1,0 +1,65 @@
+| PyTorch | Scikit-learn | Hugging Face | LangChain | LangGraph
+
+1. TENSORFLOW – TOP 50
+
+A. Tensor Operations
+
+tf.constant()                         # Create fixed tensor
+tf.Variable()                         # Create trainable variable
+tf.convert_to_tensor()                # Convert data into tensor
+tf.cast()                             # Change tensor data type
+tf.shape()                            # Get tensor dimensions
+tf.reshape()                          # Change tensor shape
+tf.concat()                           # Concatenate tensors
+tf.stack()                            # Stack tensors
+tf.split()                            # Split tensors
+tf.reduce_mean()                      # Calculate mean
+tf.reduce_sum()                       # Calculate sum
+tf.math.argmax()                      # Get index of maximum value
+tf.nn.softmax()                       # Convert logits into probabilities
+tf.math.sigmoid()                     # Apply sigmoid activation
+tf.linalg.matmul()                    # Matrix multiplication
+
+B. Data Pipeline
+
+tf.data.Dataset.from_tensor_slices()  # Create dataset from tensors
+tf.data.Dataset.from_generator()      # Create dataset from generator
+dataset.map()                         # Apply preprocessing
+dataset.batch()                       # Create batches
+dataset.shuffle()                     # Shuffle dataset
+dataset.repeat()                      # Repeat dataset
+dataset.cache()                       # Cache dataset
+dataset.prefetch()                    # Prefetch batches
+dataset.take()                        # Select first N samples
+dataset.skip()                        # Skip samples
+dataset.filter()                      # Filter dataset
+dataset.enumerate()                   # Add sample indexes
+dataset.padded_batch()                # Batch variable-length sequences
+
+C. Model Development
+
+tf.keras.Sequential()                 # Create sequential model
+tf.keras.Input()                      # Define model input
+tf.keras.layers.Dense()               # Fully connected layer
+tf.keras.layers.Dropout()             # Reduce overfitting
+tf.keras.layers.Embedding()           # Create embedding layer
+tf.keras.layers.LayerNormalization()  # Normalize activations
+tf.keras.Model()                      # Create custom/functional model
+model.compile()                       # Configure training
+model.fit()                           # Train model
+model.evaluate()                      # Evaluate model
+model.predict()                       # Generate predictions
+tf.GradientTape()                     # Calculate gradients
+tf.function()                         # Compile TensorFlow graph
+
+D. Production and Deployment
+
+model.save()                          # Save Keras model
+tf.keras.models.load_model()          # Load Keras model
+tf.saved_model.save()                 # Export SavedModel
+tf.saved_model.load()                 # Load SavedModel
+tf.keras.callbacks.EarlyStopping()    # Stop training early
+tf.keras.callbacks.ModelCheckpoint()  # Save checkpoints
+tf.keras.callbacks.TensorBoard()      # Track training metrics
+tf.config.list_physical_devices()     # Check CPU/GPU devices
+tf.distribute.MirroredStrategy()      # Multi-GPU training

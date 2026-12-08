@@ -1,0 +1,64 @@
+
+2. PYTORCH – TOP 50
+
+A. Tensor Operations
+
+torch.tensor()                        # Create tensor
+torch.zeros()                         # Create zero tensor
+torch.ones()                          # Create tensor of ones
+torch.randn()                         # Generate random tensor
+torch.arange()                        # Generate numeric sequence
+torch.from_numpy()                    # Convert NumPy array
+tensor.to()                           # Move tensor/change dtype
+tensor.cuda()                         # Move tensor to CUDA
+tensor.cpu()                          # Move tensor to CPU
+tensor.reshape()                      # Reshape tensor
+tensor.view()                         # Create tensor view
+tensor.permute()                      # Reorder dimensions
+torch.cat()                           # Concatenate tensors
+torch.stack()                         # Stack tensors
+torch.argmax()                        # Find maximum index
+
+B. Data Loading
+
+torch.utils.data.Dataset              # Create custom dataset
+torch.utils.data.DataLoader()         # Load batches
+__len__()                             # Return dataset length
+__getitem__()                         # Retrieve sample
+torch.utils.data.random_split()       # Split dataset
+torch.utils.data.WeightedRandomSampler() # Weighted sampling
+torch.utils.data.ConcatDataset()      # Combine datasets
+torch.utils.data.Subset()             # Create dataset subset
+
+C. Model Development and Training
+
+torch.nn.Module                       # Base neural network class
+nn.Linear()                           # Fully connected layer
+nn.Conv2d()                           # Convolution layer
+nn.ReLU()                             # Activation function
+nn.Dropout()                          # Reduce overfitting
+nn.Embedding()                        # Embedding layer
+nn.LayerNorm()                        # Normalize activations
+nn.CrossEntropyLoss()                 # Classification loss
+nn.BCEWithLogitsLoss()                # Binary classification loss
+nn.MSELoss()                          # Regression loss
+torch.optim.AdamW()                   # AdamW optimizer
+optimizer.zero_grad()                 # Clear gradients
+loss.backward()                       # Backpropagation
+optimizer.step()                      # Update weights
+model.train()                         # Training mode
+model.eval()                          # Evaluation mode
+torch.no_grad()                       # Disable gradient calculation
+torch.inference_mode()                # Optimized inference mode
+
+D. Production and Performance
+
+torch.save()                          # Save model/checkpoint
+torch.load()                          # Load model/checkpoint
+model.state_dict()                    # Get model parameters
+model.load_state_dict()               # Load model parameters
+torch.cuda.is_available()             # Check GPU availability
+torch.cuda.empty_cache()              # Release unused cached GPU memory
+torch.amp.autocast()                  # Mixed precision execution
+torch.amp.GradScaler()                # Scale gradients
+torch.compile()                       # Compile and optimize model
