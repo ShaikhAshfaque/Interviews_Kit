@@ -1,0 +1,63 @@
+5. LANGCHAIN – TOP 50
+
+A. Models and Prompts
+
+init_chat_model()                     # Initialize chat model
+ChatPromptTemplate.from_messages()    # Create chat prompt
+PromptTemplate.from_template()        # Create text prompt
+prompt.invoke()                       # Invoke prompt
+prompt.format()                       # Format prompt variables
+model.invoke()                        # Generate response
+model.stream()                        # Stream response
+model.batch()                         # Batch model execution
+model.ainvoke()                       # Async model invocation
+model.with_structured_output()        # Return structured output
+StrOutputParser()                     # Parse output as string
+JsonOutputParser()                    # Parse output as JSON
+PydanticOutputParser()                # Parse into Pydantic model
+
+B. Runnable Operations
+
+RunnableLambda()                      # Wrap Python function
+RunnablePassthrough()                 # Pass input through
+RunnableParallel()                    # Run branches in parallel
+RunnableSequence()                    # Execute sequential components
+RunnableBranch()                      # Conditional execution
+runnable.invoke()                     # Execute component
+runnable.ainvoke()                    # Async execution
+runnable.batch()                      # Batch execution
+runnable.stream()                     # Stream execution
+runnable.with_retry()                 # Retry failures
+runnable.with_fallbacks()             # Configure fallback
+runnable.assign()                     # Add computed fields
+runnable.bind()                       # Bind model configuration
+
+C. Documents and RAG
+
+Document()                            # Create document object
+PyPDFLoader()                         # Load PDF
+TextLoader()                          # Load text
+DirectoryLoader()                     # Load directory
+RecursiveCharacterTextSplitter()      # Split documents into chunks
+splitter.split_documents()            # Split document objects
+splitter.create_documents()           # Create document objects from text
+OpenAIEmbeddings()                    # Create OpenAI embeddings
+HuggingFaceEmbeddings()               # Create Hugging Face embeddings
+Chroma.from_documents()               # Create Chroma vector store
+FAISS.from_documents()                # Create FAISS vector store
+vectorstore.add_documents()           # Insert documents
+vectorstore.similarity_search()       # Search similar documents
+vectorstore.as_retriever()            # Create retriever
+retriever.invoke()                    # Retrieve documents
+create_stuff_documents_chain()        # Create document-combination chain
+
+D. Tools and Agents
+
+@tool                                 # Define Python tool
+StructuredTool.from_function()        # Create structured tool
+Tool()                                # Define tool
+model.bind_tools()                    # Bind tools to model
+create_agent()                        # Create agent
+agent.invoke()                        # Execute agent
+agent.stream()                        # Stream agent execution
+InMemoryChatMessageHistory()          # In-memory chat history
