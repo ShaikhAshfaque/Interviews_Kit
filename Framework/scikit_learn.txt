@@ -1,0 +1,67 @@
+3. SCIKIT-LEARN – TOP 50
+
+A. Data Preprocessing
+
+train_test_split()                    # Split dataset
+StandardScaler()                      # Standardize numerical features
+MinMaxScaler()                        # Scale values to a range
+RobustScaler()                        # Scale data with outliers
+LabelEncoder()                        # Encode target labels
+OneHotEncoder()                       # Encode categories
+OrdinalEncoder()                      # Encode ordered categories
+SimpleImputer()                       # Handle missing values
+KNNImputer()                          # Impute using nearest neighbors
+ColumnTransformer()                   # Apply column-specific transformations
+PolynomialFeatures()                  # Generate polynomial features
+FunctionTransformer()                 # Apply custom transformation
+
+B. Feature Engineering
+
+SelectKBest()                         # Select top features
+SelectFromModel()                     # Select features using model importance
+RFE()                                 # Recursive feature elimination
+VarianceThreshold()                   # Remove low-variance features
+PCA()                                 # Dimensionality reduction
+TruncatedSVD()                        # Reduce sparse matrix dimensions
+mutual_info_classif()                 # Feature relevance for classification
+mutual_info_regression()              # Feature relevance for regression
+
+C. Machine Learning Models
+
+LogisticRegression()                  # Classification
+RandomForestClassifier()              # Ensemble classification
+RandomForestRegressor()               # Ensemble regression
+GradientBoostingClassifier()          # Boosted classification
+GradientBoostingRegressor()           # Boosted regression
+HistGradientBoostingClassifier()      # Efficient classification boosting
+HistGradientBoostingRegressor()       # Efficient regression boosting
+SVC()                                 # Support vector classification
+SVR()                                 # Support vector regression
+KNeighborsClassifier()                # Nearest-neighbor classification
+DecisionTreeClassifier()              # Decision tree classification
+DecisionTreeRegressor()               # Decision tree regression
+KMeans()                              # Clustering
+DBSCAN()                              # Density-based clustering
+
+D. Model Evaluation and Tuning
+
+accuracy_score()                      # Classification accuracy
+precision_score()                     # Precision
+recall_score()                        # Recall
+f1_score()                            # F1 score
+confusion_matrix()                    # Classification error matrix
+classification_report()               # Classification metrics
+roc_auc_score()                       # ROC-AUC
+mean_squared_error()                  # Regression error
+mean_absolute_error()                 # Absolute error
+r2_score()                            # R-squared score
+cross_val_score()                     # Cross-validation
+GridSearchCV()                        # Grid hyperparameter tuning
+RandomizedSearchCV()                  # Random hyperparameter tuning
+
+E. Pipelines and Persistence
+
+Pipeline()                            # Build ML pipeline
+make_pipeline()                       # Create pipeline automatically
+joblib.dump()                         # Save trained model
+joblib.load()                         # Load trained model
