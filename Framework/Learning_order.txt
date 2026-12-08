@@ -1,0 +1,77 @@
+8. PRODUCTION AI ENGINEERING PROJECT MAPPING
+
+Project
+
+Recommended framework
+
+Customer churn prediction
+
+Scikit-learn
+
+Telecom ticket classification
+
+Scikit-learn / Hugging Face
+
+Deep learning model
+
+PyTorch / TensorFlow
+
+LLM fine-tuning
+
+Hugging Face + PyTorch
+
+Enterprise PDF RAG
+
+LangChain
+
+Vector search
+
+LangChain + vector database
+
+AI agent
+
+LangChain
+
+Multi-agent workflow
+
+LangGraph
+
+Human approval workflow
+
+LangGraph
+
+Production inference API
+
+FastAPI + PyTorch / Transformers
+
+NOC ticket automation
+
+LangGraph + LangChain + model provider
+
+9. LEARNING ORDER
+
+Python fundamentals and OOP
+
+NumPy and Pandas
+
+Scikit-learn
+
+PyTorch fundamentals
+
+Hugging Face Transformers
+
+LLM engineering
+
+LangChain
+
+LangGraph
+
+FastAPI
+
+Docker
+
+Cloud deployment
+
+Monitoring, evaluation and production optimization
+
+Important: These are 300 framework API references, not 300 functions you need to memorize. Some are constructors, properties, decorators or state identifiers. Always verify exact APIs against the version installed in your project.
