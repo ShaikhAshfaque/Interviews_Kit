@@ -1,0 +1,66 @@
+4. HUGGING FACE – TOP 50
+
+A. Model Loading and Inference
+
+AutoTokenizer.from_pretrained()       # Load tokenizer
+AutoModel.from_pretrained()           # Load base transformer
+AutoModelForCausalLM.from_pretrained() # Load text-generation model
+AutoModelForSequenceClassification.from_pretrained() # Load classifier
+AutoModelForTokenClassification.from_pretrained() # Load token classifier
+AutoModelForQuestionAnswering.from_pretrained() # Load QA model
+AutoModelForSeq2SeqLM.from_pretrained() # Load seq2seq model
+pipeline()                            # Create inference pipeline
+model.generate()                      # Generate text/tokens
+model.forward()                       # Forward pass
+model.eval()                          # Set inference mode
+model.to()                            # Move model to device
+
+B. Tokenization
+
+tokenizer()                           # Tokenize text
+tokenizer.encode()                    # Convert text to token IDs
+tokenizer.decode()                    # Convert IDs to text
+tokenizer.batch_encode_plus()         # Batch tokenization
+tokenizer.batch_decode()              # Decode batches
+tokenizer.convert_tokens_to_ids()     # Tokens to IDs
+tokenizer.convert_ids_to_tokens()     # IDs to tokens
+tokenizer.pad()                       # Pad sequences
+tokenizer.truncation_side             # Configure truncation direction
+tokenizer.add_special_tokens()        # Add special tokens
+
+C. Dataset Processing
+
+load_dataset()                        # Load dataset
+load_from_disk()                      # Load saved dataset
+Dataset.from_dict()                   # Create dataset from dictionary
+Dataset.from_pandas()                 # Create dataset from DataFrame
+dataset.map()                         # Transform dataset
+dataset.filter()                      # Filter records
+dataset.shuffle()                     # Shuffle records
+dataset.train_test_split()            # Split dataset
+dataset.select()                      # Select rows
+dataset.remove_columns()              # Remove columns
+dataset.rename_column()               # Rename columns
+dataset.cast()                        # Change feature types
+
+D. Fine-Tuning
+
+TrainingArguments()                   # Configure training
+Trainer()                             # Manage training
+trainer.train()                       # Fine-tune model
+trainer.evaluate()                    # Evaluate model
+trainer.predict()                     # Generate predictions
+trainer.save_model()                  # Save fine-tuned model
+DataCollatorWithPadding()             # Dynamically pad batches
+DataCollatorForLanguageModeling()     # Prepare LM training batches
+EarlyStoppingCallback()               # Stop training early
+get_peft_model()                      # Apply PEFT
+LoraConfig()                          # Configure LoRA
+
+E. Evaluation and Deployment
+
+evaluate.load()                       # Load evaluation metric
+metric.compute()                      # Calculate metric
+model.push_to_hub()                   # Publish model
+tokenizer.push_to_hub()               # Publish tokenizer
+snapshot_download()                   # Download model repository snapshot
